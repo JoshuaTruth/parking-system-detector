@@ -1,0 +1,20 @@
+{
+  "name": "smart-campus-parking",
+  "version": "1.0.0",
+  "description": "Smart Campus Parking Space Finder System with rule-based AI recommendations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "mysql -u root < database/schema.sql && mysql -u root < database/seed.sql"
+  },
+  "keywords": ["parking", "campus", "smart-parking", "ai", "university"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

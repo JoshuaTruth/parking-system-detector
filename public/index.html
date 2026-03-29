@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Campus Parking Space Finder — Real-time parking availability, AI recommendations, and analytics for university campus parking." />
+  <title>Smart Campus Parking — Space Finder</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ─── Sidebar Navigation ─────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🅿️</div>
+      <h1 class="brand-title">CampusParking</h1>
+      <span class="brand-subtitle">Smart Finder</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="#" class="nav-link" data-page="parking-map" id="nav-parking-map">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-text">Parking Map</span>
+      </a>
+      <a href="#" class="nav-link" data-page="analytics" id="nav-analytics">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Analytics</span>
+      </a>
+      <a href="#" class="nav-link" data-page="activity" id="nav-activity">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">Activity Log</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <span class="status-text">System Online</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── Main Content ────────────────────────────────────── -->
+  <main class="main-content" id="main-content">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="topbar-time" id="topbar-time"></span>
+        <button class="refresh-btn" id="refresh-btn" title="Refresh data">⟳</button>
+      </div>
+    </header>
+
+    <!-- Page container -->
+    <div class="page-container">
+
+      <!-- ========== DASHBOARD PAGE ========== -->
+      <section class="page active" id="page-dashboard">
+
+        <!-- AI Recommendation Banner -->
+        <div class="ai-banner" id="ai-banner">
+          <div class="ai-banner-icon">🤖</div>
+          <div class="ai-banner-content">
+            <div class="ai-banner-label">AI Recommendation</div>
+            <div class="ai-banner-text" id="ai-recommendation-text">Analyzing parking data…</div>
+          </div>
+          <div class="ai-banner-badge" id="ai-confidence-badge">—</div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid" id="summary-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Congestion Prediction -->
+        <div class="card" id="congestion-card">
+          <div class="card-header">
+            <h2 class="card-title">🔮 Congestion Prediction</h2>
+          </div>
+          <div class="card-body" id="congestion-body">
+            <p class="muted">Loading predictions…</p>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="stats-row" id="quick-stats">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ========== PARKING MAP PAGE ========== -->
+      <section class="page" id="page-parking-map">
+        <div class="map-controls">
+          <h2 class="section-title">Parking Space Map</h2>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+            <span class="legend-item"><span class="legend-dot occupied"></span> Occupied</span>
+          </div>
+        </div>
+        <div class="buildings-grid" id="buildings-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ========== ANALYTICS PAGE ========== -->
+      <section class="page" id="page-analytics">
+        <h2 class="section-title">Analytics &amp; Insights</h2>
+        <div class="analytics-grid">
+
+          <div class="card chart-card">
+            <div class="card-header"><h3 class="card-title">Peak Parking Hours</h3></div>
+            <div class="card-body chart-body">
+              <canvas id="chart-peak-hours"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header"><h3 class="card-title">Building Occupancy Comparison</h3></div>
+            <div class="card-body chart-body">
+              <canvas id="chart-occupancy"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header"><h3 class="card-title">Average Parking Duration</h3></div>
+            <div class="card-body chart-body">
+              <canvas id="chart-duration"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header"><h3 class="card-title">Daily Usage Trends</h3></div>
+            <div class="card-body chart-body">
+              <canvas id="chart-trends"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========== ACTIVITY LOG PAGE ========== -->
+      <section class="page" id="page-activity">
+        <h2 class="section-title">Recent Parking Activity</h2>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table" id="activity-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Plate</th>
+                  <th>Role</th>
+                  <th>Space</th>
+                  <th>Building</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="activity-tbody">
+                <tr><td colspan="9" class="muted">Loading activity…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-container -->
+  </main>
+
+  <!-- ─── Scripts ─────────────────────────────────────────── -->
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/parkingMap.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>
